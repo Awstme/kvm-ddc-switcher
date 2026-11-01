@@ -245,6 +245,10 @@ fn main() {
             set_autostart
         ])
         .setup(|app| {
+            // 纯菜单栏后台应用：不占 Dock / Cmd-Tab，窗口从托盘菜单打开
+            #[cfg(target_os = "macos")]
+            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+
             let show = MenuItemBuilder::with_id("show", "打开窗口").build(app)?;
             let switch = MenuItemBuilder::with_id("switch", "手动切到 Windows").build(app)?;
             let quit = MenuItemBuilder::with_id("quit", "退出").build(app)?;
