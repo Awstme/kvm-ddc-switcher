@@ -1,4 +1,5 @@
 const { invoke } = window.__TAURI__.core;
+const { listen } = window.__TAURI__.event;
 
 const $ = (id) => document.getElementById(id);
 let configLoaded = false;
@@ -100,6 +101,10 @@ $("chk-autostart").onchange = async (ev) => {
   }
   setTimeout(refreshStatus, 900);
 };
+
+listen("tray-error", (ev) => {
+  if (ev && ev.payload) showMsg(String(ev.payload), false);
+});
 
 refreshStatus();
 refreshLog();
